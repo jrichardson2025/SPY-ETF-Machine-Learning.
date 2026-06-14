@@ -24,3 +24,7 @@ A core technical challenge of this pipeline is cross-frequency data fusion. The 
 
 ## ⚙️ How to Run
 To replicate this environment locally, ensure both CSV data files and the Jupyter Notebook are located in the same root directory. The pipeline utilizes relative paths and will autonomously ingest, merge, and evaluate the architecture top-to-bottom.
+
+⚖️ Copyright & Licensing
+© 2026 Jeffery Richardson. All Rights Reserved.
+The code, architectures, and predictive models contained within this repository are proprietary. This repository is strictly for portfolio demonstration and academic review by prospective employers. Unauthorized reproduction, distribution, or commercial deployment of this architecture without explicit written consent is strictly prohibited.
