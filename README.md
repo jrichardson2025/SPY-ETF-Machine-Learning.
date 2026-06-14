@@ -1,29 +1,26 @@
-# Hybrid Machine Learning Ensemble for SPY ETF Price Prediction
+# SPY ETF Predictive Engine: Macro-Augmented Hybrid Ensemble
 
 ## 📌 Project Overview
-This repository contains the code, data, and documentation for a predictive modeling pipeline designed to forecast the price movements of the SPDR S&P 500 ETF Trust (SPY). Developed as a capstone project (Data 690), this architecture leverages a hybrid machine learning approach to capture both short-term volatility and long-term market trends.
-
-The primary objective is to engineer a robust trading signal mechanism by combining deep learning for sequential pattern recognition with traditional machine learning for feature importance and state detection.
+This repository contains a quantitative machine learning pipeline designed to forecast high-frequency intraday price movements of the SPDR S&P 500 ETF Trust (SPY). Moving beyond traditional standalone models, this project utilizes a hybrid ensemble architecture that fuses micro-level technical indicators with macro-level economic context.
 
 ## 🏗️ Technical Architecture
-The core model is a hybrid ensemble utilizing three distinct algorithmic approaches:
-* **Long Short-Term Memory (LSTM) Networks:** Utilized to capture sequential dependencies and time-series patterns within high-frequency price action.
-* **Random Forests:** Deployed to evaluate feature importance, handle non-linear relationships, and mitigate the overfitting commonly associated with standalone neural networks.
-* **Hidden Markov Models (HMM):** Integrated to detect latent market regimes (e.g., bull, bear, or highly volatile states), allowing the model to adapt its predictive weighting based on the current market environment.
+The predictive engine relies on three distinct quantitative models working in concert:
+* **Long Short-Term Memory (LSTM):** Captures non-linear sequential dependencies and micro-trends within the high-frequency price action.
+* **Hidden Markov Model (HMM):** Deploys a Gaussian HMM to classify latent volatility regimes (states) to provide market context.
+* **Macro-Augmented Random Forest:** Acts as the final meta-learner, evaluating 17+ engineered technical features alongside Federal Reserve interest rate data to generate a final, high-confidence price forecast.
+
+## 📊 Data Engineering: Cross-Frequency Fusion
+A core technical challenge of this pipeline is cross-frequency data fusion. The architecture successfully ingests 1-minute intraday SPY bars and merges them with slow-moving, monthly macroeconomic data (`FEDFUNDS`). A strict forward-fill (FFILL) methodology is applied to broadcast the monthly interest rate across the minute-bars, ensuring zero look-ahead bias or temporal data leakage during training.
 
 ## 🧰 Technology Stack
 * **Language:** Python
-* **Libraries & Frameworks:** Keras/TensorFlow (Deep Learning), Scikit-Learn (Ensemble Modeling & HMM), Pandas & NumPy (Data Engineering), Matplotlib & Seaborn (Data Visualization)
 * **Environment:** Jupyter Notebook
+* **Key Libraries:** TensorFlow/Keras (Deep Learning), hmmlearn (Regime Detection), Scikit-Learn (Ensemble Modeling, KPIs), Pandas/NumPy (Data Fusion).
 
-## 📊 Data Engineering
-The model is trained on a robust dataset comprising **50,000 rows** of historical intraday SPY price data. 
-Feature engineering includes the integration of:
-* Standard OHLCV (Open, High, Low, Close, Volume) data.
-* Engineered technical indicators (Moving Averages, RSI, MACD).
-* Integration of Federal Reserve macroeconomic indicators to provide broader market context and improve baseline accuracy.
+## 🚀 Repository Contents
+* `SPY_Hybrid_Ensemble_Model.ipynb`: The primary executable pipeline containing data ingestion, feature engineering, model training, and performance evaluation.
+* `SPY_Project_Sample (1).csv`: A localized sample of high-frequency intraday SPY price action.
+* `FEDFUNDS.csv`: Historical Federal Reserve interest rate data used for macro-regime context.
 
-## 🚀 How to Run
-1. Clone this repository to your local machine.
-2. Ensure you have the required dependencies installed (listed in the notebook).
-3. Run `DATA690_Unit7Assgn_Code.ipynb` to view the data pipeline, model training process, and evaluation metrics. The accompanying dataset `SPY_Project_Sample (1).csv` is included for full reproducibility.
+## ⚙️ How to Run
+To replicate this environment locally, ensure both CSV data files and the Jupyter Notebook are located in the same root directory. The pipeline utilizes relative paths and will autonomously ingest, merge, and evaluate the architecture top-to-bottom.
